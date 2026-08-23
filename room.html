@@ -200,7 +200,7 @@
                     <div class="algo-item-desc">
                       • <strong>|블루팀 총점 - 레드팀 총점|</strong> 최소 순 정렬<br>
                       • 진영 스왑 중복 제거 후 <strong>상위 10개 조합</strong> 저장<br>
-                      • 🟡 황밸 (≤5점) / 🟢 밸런스 양호 (≤15점) / 🔴 언밸 (>15점)
+                      • 🟡 황밸 (≤5점) / 🟢 밸런스 양호 (≤10점) / 🔴 언밸 (>10점)
                     </div>
                   </div>
                 </div>
@@ -461,7 +461,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
   <script src="js/firebase-config.js"></script>
   <script src="js/scores.js?v=1.7"></script>
-  <script src="js/algorithm.js?v=2.3"></script>
+  <script src="js/algorithm.js?v=2.4"></script>
 
   <script>
     // ─── 유튜브 비디오 재생 ──────────────────────────────────────────
@@ -1570,7 +1570,7 @@
               <div class="algo-item-desc">
                 • <strong> |블루-레드|</strong> 및 <strong>|그린-퍼플|</strong> 두 매치 모두 최적 밸런스 탐색<br>
                 • 상위 황밸 조합 10개 저장<br>
-                • 🟡 황밸 (≤5점) / 🟢 밸런스 양호 (≤15점) / 🔴 언밸 (>15점)
+                • 🟡 황밸 (≤5점) / 🟢 밸런스 양호 (≤10점) / 🔴 언밸 (>10점)
               </div>
             </div>
           </div>`;
@@ -1621,7 +1621,7 @@
               <div class="algo-item-desc">
                 • <strong>|블루팀 총점 - 레드팀 총점|</strong> 최소 순 정렬<br>
                 • 진영 스왑 중복 제거 후 <strong>상위 10개 조합</strong> 저장<br>
-                • 🟡 황밸 (≤5점) / 🟢 밸런스 양호 (≤15점) / 🔴 언밸 (>15점)
+                • 🟡 황밸 (≤5점) / 🟢 밸런스 양호 (≤10점) / 🔴 언밸 (>10점)
               </div>
             </div>
           </div>`;
@@ -1635,6 +1635,12 @@
           updateHeader();
         } catch (e) {
           console.error('Error updating header:', e);
+        }
+
+        try {
+          renderAlgoPopover();
+        } catch (e) {
+          console.error('Error rendering algo popover:', e);
         }
 
         // 결과 있으면 결과 화면
@@ -2258,7 +2264,10 @@
         e.stopPropagation();
         const isHidden = algoPopover?.classList.contains('hidden');
         hideAllHeaderPopovers();
-        if (isHidden) algoPopover?.classList.remove('hidden');
+        if (isHidden) {
+          renderAlgoPopover();
+          algoPopover?.classList.remove('hidden');
+        }
       });
       document.getElementById('algo-close-btn')?.addEventListener('click', (e) => {
         e.stopPropagation();

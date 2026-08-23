@@ -492,7 +492,7 @@ function runTeamAssignment(activePlayers, mode = '10') {
  */
 function getBalanceLabel(scoreDiff, mode = '10') {
   const maxGold = (mode === '20') ? 10 : 5;
-  const maxGreen = (mode === '20') ? 30 : 15;
+  const maxGreen = (mode === '20') ? 20 : 10;
   if (scoreDiff <= maxGold) return { label: '황밸', cls: 'balance-gold', emoji: '🟡' };
   if (scoreDiff <= maxGreen) return { label: '밸런스 양호', cls: 'balance-green', emoji: '🟢' };
   return { label: '언밸', cls: 'balance-red', emoji: '🔴' };
