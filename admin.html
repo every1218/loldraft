@@ -18,7 +18,7 @@
   <meta name="naver-site-verification" content="8bf8d37775c8298396ca0c2600f1ae059d2cc536" />
   <link rel="icon" type="image/png" href="img/icon.png">
   <link rel="apple-touch-icon" href="img/icon.png">
-  <link rel="stylesheet" href="css/style.css?v=2.4">
+  <link rel="stylesheet" href="css/style.css?v=2.5">
   <style>
     .admin-container {
       max-width: 1000px;
@@ -170,6 +170,23 @@
       border-radius: 4px;
       font-size: 0.83rem;
       font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      border: 1px solid transparent;
+    }
+
+    a.room-badge {
+      cursor: pointer;
+    }
+
+    a.room-badge:hover {
+      background: rgba(200, 155, 60, 0.25);
+      color: var(--gold-light);
+      border-color: var(--border-gold-dark);
+      text-decoration: underline;
     }
 
     .admin-container .balance-badge {
@@ -743,7 +760,7 @@
                 <span class="history-no-badge">${numDisplay}</span>
                 <span class="history-time">${formatDate(item.createdAt)}</span>
                 <span class="host-badge">👑 ${escapeHtml(hostName)}</span>
-                <span class="room-badge">#${item.roomId || 'UNKNOWN'}</span>
+                ${item.roomId ? `<a href="room.html?room=${encodeURIComponent(item.roomId)}" target="_blank" class="room-badge" title="방 바로가기" onclick="event.stopPropagation()">#${escapeHtml(item.roomId)} ↗</a>` : `<span class="room-badge">#UNKNOWN</span>`}
                 ${modeBadgeHtml}
                 <span class="balance-badge ${item.balanceClass || 'balance-gold'}">
                   ${item.balanceEmoji || '🟡'} ${item.balanceLabel || '황밸'}
@@ -776,8 +793,8 @@
 
     // ─── 아코디언 토글 ──────────────────────────────────────────────
     function toggleCard(id, event) {
-      // 버튼 클릭 시 토글 방지
-      if (event && (event.target.tagName === 'BUTTON' || event.target.closest('button'))) return;
+      // 버튼 또는 링크 클릭 시 토글 방지
+      if (event && (event.target.tagName === 'BUTTON' || event.target.closest('button') || event.target.tagName === 'A' || event.target.closest('a'))) return;
 
       const card = document.getElementById(`card-${id}`);
       if (card) {
