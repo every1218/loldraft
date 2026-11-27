@@ -396,15 +396,7 @@ function runTeamAssignment(activePlayers, mode = '10') {
   for (const p of sorted) {
     const tier = getEffectiveTier(p);
     const baseScores = getScoreForPlayer(tier, p.lp || 0, p.gamesPlayed || 0);
-    if (p.mainLine === 'all') {
-      const advantageScores = {};
-      for (const line of LINES_ORDER) {
-        advantageScores[line] = Math.round((baseScores[line] - 2) * 10) / 10;
-      }
-      playerScores[p.id] = advantageScores;
-    } else {
-      playerScores[p.id] = baseScores;
-    }
+    playerScores[p.id] = baseScores;
   }
 
   const lineAssignments = [];
